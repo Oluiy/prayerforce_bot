@@ -39,6 +39,7 @@ ADMIN_COMMANDS = [
     ("love_letters", "Send love letters to members"),
     ("add_letter", "Write a love letter for this week"),
     ("new_session", "Start a new session and ask members to rejoin"),
+    ("members", "See member numbers and download the list"),
 ]
 
 
@@ -749,3 +750,28 @@ def session_left(session: str) -> str:
         f"Thank you for everything. You won't get {escape(session)} updates.\n\n"
         "If that changes, just send /start."
     )
+
+
+# --- Members (admin) ---------------------------------------------------------
+MEMBERS_NOT_AUTHORIZED = "Only admins can see member numbers."
+MEMBERS_PRIVATE_ONLY = "Member details are only shown in a private chat with me."
+MEMBERS_EXPORT_NOT_AUTHORIZED = "Only a permanent admin can download the member list, in a private chat."
+MEMBERS_EXPORT_PREPARING = "Preparing the list..."
+MEMBERS_EXPORT_FAILED = "⚠️ I couldn't build the member list. Please try again."
+MEMBERS_EXPORT_BUTTON = "📄 Download member list"
+
+
+def members_summary(summary, can_export: bool) -> str:
+    text = (
+        f"👥 <b>Members in {escape(summary.session)}</b>\n\n"
+        f"Active: <b>{summary.active}</b>\n"
+        f"Said they've moved on: {summary.left}\n"
+        f"Everyone who has ever used the bot: {summary.all_time}"
+    )
+    if can_export:
+        text += "\n\nThe list has members' names. Please keep it private."
+    return text
+
+
+def members_export_caption(rows: int) -> str:
+    return f"{rows} active member(s). Please don't share this file."

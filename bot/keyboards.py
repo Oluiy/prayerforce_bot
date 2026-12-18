@@ -181,3 +181,10 @@ def session_invite_markup(session: str) -> InlineKeyboardMarkup:
             [InlineKeyboardButton(messages.SESSION_LEAVE_BUTTON, callback_data=f"sessleave_{session}")],
         ]
     )
+
+
+# --- Members -----------------------------------------------------------------
+def members_markup(export_callback: str) -> InlineKeyboardMarkup:
+    return InlineKeyboardMarkup(
+        [[InlineKeyboardButton(messages.MEMBERS_EXPORT_BUTTON, callback_data=export_callback)]]
+    )

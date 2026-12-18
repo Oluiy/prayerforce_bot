@@ -4,6 +4,7 @@ A person has one User row for life and one Membership row per session they
 were part of, so history is kept without duplicating anyone.
 """
 from database.prisma_connect import db
+from prisma.partials import UserListItem
 
 
 def _key(user_id: str, session: str):
@@ -41,3 +42,19 @@ async def count_active(session: str) -> int:
 
 async def has_any() -> bool:
     return await db.membership.count() > 0
+
+
+async def count(session: str, active: bool) -> int:
+    return await db.membership.count(where={"session": session, "active": active})
+
+
+async def list_active_names(session: str):
+    """First and last names of `session`'s active members, A to Z.
+
+    Uses the UserListItem partial (database/partial_types.py), so the database
+    only sends back those two columns.
+    """
+    return await UserListItem.prisma(db).find_many(
+        where={"memberships": {"some": {"session": session, "active": True}}},
+        order={"firstName": "asc"},
+    )

@@ -16,6 +16,7 @@ from handlers.info import (
 )
 from handlers.leaderboard import leaderboard_callback_handler, leaderboard_handler
 from handlers.love_letters import love_letters_handler
+from handlers.members import members_export_handler, members_handler
 from handlers.menu import commands_handler
 from handlers.quiz_admin import quiz_admin_handler
 from handlers.quiz_schedule import (
@@ -51,6 +52,8 @@ HANDLERS = [
     love_letters_handler,
     new_session_handler,
     session_invite_handler,
+    members_handler,
+    members_export_handler,
     quiz_user_handler,
     leaderboard_handler,
     leaderboard_callback_handler,
